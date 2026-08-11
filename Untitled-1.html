@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
+
+  <script type="module" src="./script.js"></script>
+  <link rel="stylesheet" type="text/css" href="style.css" />
+
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&display=swap" rel="stylesheet">
@@ -10,54 +15,242 @@
       background-image: url('https://plain-weur-prod-public.komododecks.com/202608/09/zIFlLJIumIA0broI3tbH/image.png');
       background-size: cover;
       background-repeat: no-repeat;
+      margin: 0;
+      overflow: hidden; /* Prevents scrollbars */
     }
+
+    .dotred {
+      height: 10px;
+      width: 10px;
+      background-color: #ff5f56;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .dotyellow {
+      height: 10px;
+      width: 10px;
+      background-color: #ffbd2e;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .dotgreen {
+      height: 10px;
+      width: 10px;
+      background-color: #27c93f;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .window {
+      border: solid;
+      position: absolute;
+      top: 100px;
+      left: 100px;
+      padding: 16px;
+      width: 160px;
+      min-height: 90px;
+      border-radius: 10px;
+      color: white;
+      background: #FFF;
+    }
+
+    .header {
+      cursor: move;
+      background: #bdbcbc;
+      color: #bdbcbc;
+      padding: 5px;
+      margin: -20px -18.5px 10px -18.5px;
+      border-radius: 8px 8px 0 0;
+      text-align: center;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
   </style>
 </head>
 
 <body>
 
+  <!-- Desktop Background -->
   <div style="border: solid; padding: 16px; width: 100%; height: 100vh; box-sizing: border-box;">
     <h1 style="text-align: center; font-size: 80px; color: rgba(255, 230, 197, 0.836); margin: 12px; font-family: 'Bitcount Prop Single', monospace;">
       Welcome to Space OS
     </h1> 
-  
-  <a href="https://www.reddit.com" style="color: white;">Reddit</a>
+    <a href="https://www.reddit.com" style="color: white;">Reddit</a>
   </div>
 
-  <div style="border: solid; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 16px; width: 160px; height:90px; border-radius: 10px; color:white; background: #FFFF">
-    <center> 
-      <h1 style="font-size: 16px; color: rgba(17, 17, 17, 0.836); margin: 12px; font-family: 'Bitcount Prop Single', monospace;">
-        This is a Box
-      </h1> 
-    </center>
-    
-  </div>
 
-  <div style="position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; background-color: rgba(0, 0, 0, 0.25); color: #FFF; backdrop-filter: blur(10px); padding: 8px">
-    <p style="margin-left: 16px;">
-      SpaceOS
-    </p>
+  <!-- Draggable Window -->
 
-    <p style="margin-right: 16px;" id="timeElement">
-      Time
-      
-    </p>
+
+
+
+
+    <div id="welcome" class="window"> 
+        
+       <div id="welcomeheader" class="header">
+       Drag Here
+      </div>
+        <h1 style="text-align: center; font-size: 16px; margin: 0; font-family: 'Bitcount Prop Single', monospace; color:black">
+          This is a Box
+        </h1> 
+       
+      <span class="dotred" style="position: absolute; top: 3px; left: 5px;" onclick="closeWindow(document.getElementById('welcome'))"></span>
+      <span class="dotyellow" style="position: absolute; top: 3px; left: 25px;" onclick="maximizeWindow(document.getElementById('welcome'))"></span>
+      <span class="dotgreen" style="position: absolute; top: 3px; left: 45px;" onclick="openWindow(document.getElementById('welcome'))"></span>
+
+    </div>
+
+    <div id="another" class="window">
+      <div  id="anotherheader" class="header">
+        drag here
+      </div>
+      <span class="dotred" style="position: absolute; top: 3px; left: 5px;" onclick="closeWindow(document.getElementById('another'))"></span>
+      <span class="dotyellow" style="position: absolute; top: 3px; left: 25px;" ></span>
+      <span class="dotgreen" style="position: absolute; top: 3px; left: 45px;" onclick="openWindow(document.getElementById('another'))"></span>
+    </div>
+
+
+
+
+
+
+  <!-- Taskbar -->
+    <div style="position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; background-color: rgba(0, 0, 0, 0.25); color: #FFF; backdrop-filter: blur(10px); padding: 8px">
     
-    
-  </div>
+      <!-- Added openWindow function here so you can test reopening it! -->
+      <p style="margin-left: 16px;">
+        SpaceOS
+      </p>
+
+     <p style="margin-right: 16px;" id="timeElement">
+        Time
+     </p>
+   </div>
+
+
+
+
+
 
 
 
   <script>
+    // 1. Live Clock Logic
     function updateTime() {
       var currentTime = new Date().toLocaleString();
       var timeText = document.querySelector("#timeElement");
-      timeText.innerHTML = currentTime;
+      if (timeText) {
+        timeText.innerHTML = currentTime;
+      }
+    }
+    setInterval(updateTime, 1000);
+    updateTime(); // Run immediately
+
+    // 2. Window Open/Close Logic
+    function closeWindow(element) {
+      if (element) {
+        element.style.display = "none";
+      }
+    }
+    
+    function openWindow(element) {
+      if (element) {
+        element.style.display = "block";
+      }
     }
 
-    setInterval(updateTime, 1000);
+    function maximizeWindow(element) {
+      if (!element) return;
+
+      // Check if the window is already maximized
+      var isMaximized = element.getAttribute("data-maximized") === "true";
+
+      if (isMaximized) {
+        // RESTORE to original size and position
+        element.style.top = element.getAttribute("data-prev-top");
+        element.style.left = element.getAttribute("data-prev-left");
+        element.style.width = element.getAttribute("data-prev-width");
+        element.style.height = element.getAttribute("data-prev-height");
+        document.getElementById(element.id + "header").style.cursor = "move";
+        
+        // Update state
+        element.setAttribute("data-maximized", "false");
+      } else {
+        // SAVE the current size and position before maximizing
+        element.setAttribute("data-prev-top", element.style.top || "100px");
+        element.setAttribute("data-prev-left", element.style.left || "100px");
+        element.setAttribute("data-prev-width", element.style.width || "160px");
+        element.setAttribute("data-prev-height", element.style.height || "90px");
+
+        // MAXIMIZE the window
+        element.style.top = "0px";
+        element.style.left = "0px";
+        element.style.width = "100%";
+        document.getElementById(element.id + "header").style.cursor = "default";
+        
+        // Use calc() to leave exactly enough room for your bottom taskbar (approx 36px)
+        element.style.height = "calc(100vh - 36px)"; 
+        
+        // Update state
+        element.setAttribute("data-maximized", "true");
+      }
+    }
+
+    // 3. Dragging Logic
+    document.addEventListener("DOMContentLoaded", function() {
+      dragElement(document.getElementById("welcome"));
+      dragElement(document.getElementById("another"));
+    });
+
+    function dragElement(element) {
+      if (!element) return; 
+      var initialX = 0, initialY = 0, currentX = 0, currentY = 0;
+
+      if (document.getElementById(element.id + "header")) {
+        document.getElementById(element.id + "header").onmousedown = startDragging;
+      } else {
+        element.onmousedown = startDragging;
+      }
+
+       
+      function startDragging(e) {
+       var isMaximized = element.getAttribute("data-maximized") === "true";
+        if (isMaximized) {
+          return; // Stop the function instantly if it is full screen
+        }
+        e = e || window.event;
+        e.preventDefault();
+        initialX = e.clientX;
+        initialY = e.clientY;
+        document.onmouseup = stopDragging;
+        document.onmousemove = elementDrag; 
+      }
+
+      function elementDrag(e) { 
+        e = e || window.event;
+        e.preventDefault();
+        
+        currentX = initialX - e.clientX;
+        currentY = initialY - e.clientY;
+        initialX = e.clientX;
+        initialY = e.clientY;
+        
+        element.style.top = (element.offsetTop - currentY) + "px";
+        element.style.left = (element.offsetLeft - currentX) + "px";
+      }
+
+      function stopDragging() {
+        document.onmouseup = null;
+        document.onmousemove = null;
+      }
+    }
   </script>
 
-  
 </body>
 </html>
