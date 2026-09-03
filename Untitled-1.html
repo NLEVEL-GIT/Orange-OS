@@ -2,9 +2,16 @@
 <html>
 <head>
 
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@calendarjs/ce/dist/style.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Material+Icons" />
+  <script src="https://cdn.jsdelivr.net/npm/lemonadejs/dist/lemonade.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@calendarjs/ce/dist/index.min.js"></script>
+
+
+
   <script type="module" src="./script.js"></script>
   <link rel="stylesheet" type="text/css" href="style.css" />
-
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +32,9 @@
       background-color: #ff5f56;
       border-radius: 50%;
       display: inline-block;
-      cursor: pointer;
+      cursor: pointer; /* Fixed missing semicolon */
+      position: relative;
+      z-index: 99;
     }
 
     .dotyellow {
@@ -35,6 +44,8 @@
       border-radius: 50%;
       display: inline-block;
       cursor: pointer;
+      position: relative;
+      z-index: 99;
     }
 
     .dotgreen {
@@ -44,6 +55,8 @@
       border-radius: 50%;
       display: inline-block;
       cursor: pointer;
+      position: relative;
+      z-index: 99;
     }
 
     .window {
@@ -57,6 +70,7 @@
       border-radius: 10px;
       color: rgba(255, 255, 255, 0);
       background: #3452572b;
+      transition: opacity 0.3s ease;
     }
 
     .header {
@@ -91,19 +105,24 @@
     
     .calc {
       border: solid;
+      opacity: 0;
+      display: none;
       position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      top: 30%;
+      top: 150px;
+      left: 300px;
       padding: 16px;
       width: 300px;
       min-height: 400px;
       border-radius: 10px;
       color: rgba(255, 255, 255, 0);
       background: #3452572b;
+      z-index: 1;
+      transition: opacity 0.3s ease;
     }
 
     .calchead {
+      position: relative;
+      z-index: 2;
       cursor: move;
       background: #00b3ff20;
       color: #bdbcbc00;
@@ -114,20 +133,67 @@
       font-family: monospace;
       font-size: 12px;
     }
-    
+        
     .calcbuttons {
       border: solid;
       position: absolute;
-      top: 160px;
-      left: 30px;
       padding: 16px;
       width: 20px;
       min-height: 20px;
+      max-height: 20px;
       border-radius: 10px;
       color: rgba(30, 136, 138, 0.397);
       background: #1d4a5ffc;
+      z-index: 1;
+      overflow-y: hidden;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
+    .calcscreen {
+      border: solid;
+      position: absolute;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      top: 20px;
+      padding: 20px;
+      min-height: 30px;
+      border-radius: 30px;
+      color: rgba(12, 240, 244, 0.397);
+      background: #1a9dd9fc;
+      z-index: 1;
+    }
+
+    .calendar {
+      border: solid;
+      position: relative;
+      top: 150px;
+      left: 300px;
+      padding: 16px;
+      width: 300px;
+      min-height: 400px;
+      border-radius: 10px;
+      color: rgb(255, 255, 255);
+      background: #345257;
+      z-index: 1;
+    }
+
+    .calendarhead {
+      position: relative;
+      z-index: 2;
+      cursor: move;
+      background: #00b3ff20;
+      color: #bdbcbc00;
+      padding: 9px;
+      margin: -20px -18.5px 10px -18.5px;
+      border-radius: 8px 8px 0 0;
+      text-align: center;
+      font-family: monospace;
+      font-size: 12px;
+    }
   </style>
 </head>
 
@@ -136,133 +202,164 @@
   <!-- Desktop Background -->
   <div style="border: solid; padding: 16px; width: 100%; height: 100vh; box-sizing: border-box;">
     <h1 style="text-align: center; font-size: 80px; color: rgba(69, 255, 236, 0.533); margin: 12px; font-family: 'Bitcount Prop Single', monospace;">
-    Space OS
+      Space OS
     </h1> 
 
-   <div class="bar"> 
-    <img src="https://s3-new.macosicons.com/macosicons/parse/iterm2_8W29BnDDj8_lowResPng-b55ee81d1b.png" alt="cmd" height="50">
-    <img src="https://s3-new.macosicons.com/macosicons/parse/Safari_TAevFVZxjW_lowResPng-85a3fcf305.png" alt="cmd" height="50">
-    <img src="https://s3-new.macosicons.com/macosicons/parse/Calculator_BTfsXHafB1_lowResPng-5be5bc0e64.png" alt="cmd" height="50">
-    <img src="https://s3-new.macosicons.com/macosicons/parse/Google_Contacts_enkKEev1rQ_lowResPng-fc9b210705.png" alt="cmd" height="50">
-    <img src="https://s3-new.macosicons.com/macosicons/parse/QQ_music_YyQMDh1fnA_lowResPng-23f48a0b18.png" alt="cmd" height="50">
-    <img src="https://s3-new.macosicons.com/macosicons/parse/Calendar_Pro_zvk4bIikDN_lowResPng-129eb8fc35.png" alt="cmd" height="50">
-    <img src="https://s3-new.macosicons.com/macosicons/parse/iterm2_8W29BnDDj8_lowResPng-b55ee81d1b.png" alt="cmd" height="50">
-    <img src="https://s3-new.macosicons.com/macosicons/parse/iterm2_8W29BnDDj8_lowResPng-b55ee81d1b.png" alt="cmd" height="50">
-  </div>
-
-      <div class="calc" id="calculator"> 
-        <div id="calculatorheader" class="calchead">
-          Drag Here
-        </div>
-        <span class="dotred" style="position: absolute; top: 6px; left: 5px;" onclick="closeWindow(document.getElementById('calculator'))"></span>
-        <span class="dotyellow" style="position: absolute; top: 6px; left: 25px;"></span>
-        <span class="dotgreen" style="position: absolute; top: 6px; left: 45px;"></span>
-
-        <div style="left: 50%; transform: translateX(-50%);">
-
-            <div class="calcbuttons" style="position: absolute; top: 180px; left: 30px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 240px; left: 30px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 300px; left: 30px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 360px; left: 30px;">
-            </div>
-
-            <div class="calcbuttons" style="position: absolute; top: 180px; left: 90px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 240px; left: 90px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 300px; left: 90px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 360px; left: 90px;">
-            </div>
-
-            <div class="calcbuttons" style="position: absolute; top: 180px; left: 150px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 240px; left: 150px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 300px; left: 150px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 360px; left: 150px;">
-            </div>
-
-            <div class="calcbuttons" style="position: absolute; top: 180px; left: 210px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 240px; left: 210px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 300px; left: 210px;">
-            </div>
-            
-            <div class="calcbuttons" style="position: absolute; top: 360px; left: 210px;">
-            </div>
-        </div>
-          
-          
-
-      
-      
-      </div>
-
-
-  </div>
-
-
-    <div id="welcome" class="window"> 
-        
-       <div id="welcomeheader" class="header">
-       Drag Here
-      </div>
-        <h1 style="text-align: center; font-size: 16px; margin: 0; font-family: 'Bitcount Prop Single', monospace; color:black">
-          This is a Box
-        </h1> 
-       
-      <span class="dotred" style="position: absolute; top: 3px; left: 5px;" onclick="closeWindow(document.getElementById('welcome'))"></span>
-      <span class="dotyellow" style="position: absolute; top: 3px; left: 25px;" onclick="maximizeWindow(document.getElementById('welcome'))"></span>
-      <span class="dotgreen" style="position: absolute; top: 3px; left: 45px;" onclick="openWindow(document.getElementById('welcome'))"></span>
-
+    <div class="bar"> 
+      <img src="https://s3-new.macosicons.com/macosicons/parse/iterm2_8W29BnDDj8_lowResPng-b55ee81d1b.png" alt="cmd" height="50">
+      <img src="https://s3-new.macosicons.com/macosicons/parse/Safari_TAevFVZxjW_lowResPng-85a3fcf305.png" alt="cmd" height="50">
+      <img src="https://s3-new.macosicons.com/macosicons/parse/Calculator_BTfsXHafB1_lowResPng-5be5bc0e64.png" alt="cmd" height="50" onclick="toggleCalculator()"> 
+      <img src="https://s3-new.macosicons.com/macosicons/parse/Google_Contacts_enkKEev1rQ_lowResPng-fc9b210705.png" alt="cmd" height="50">
+      <img src="https://s3-new.macosicons.com/macosicons/parse/QQ_music_YyQMDh1fnA_lowResPng-23f48a0b18.png" alt="cmd" height="50">
+      <img src="https://s3-new.macosicons.com/macosicons/parse/Calendar_Pro_zvk4bIikDN_lowResPng-129eb8fc35.png" alt="cmd" height="50">
+      <img src="https://s3-new.macosicons.com/macosicons/parse/iterm2_8W29BnDDj8_lowResPng-b55ee81d1b.png" alt="cmd" height="50">
+      <img src="https://s3-new.macosicons.com/macosicons/parse/iterm2_8W29BnDDj8_lowResPng-b55ee81d1b.png" alt="cmd" height="50">
     </div>
 
-    <div id="another" class="window">
-      <div  id="anotherheader" class="header">
-        drag here
+
+
+
+
+    <div id='calendar' class="calendar">
+      <div id="calendarheader" class="calendarhead">
+         Drag Here
       </div>
-      <span class="dotred" style="position: absolute; top: 3px; left: 5px;" onclick="closeWindow(document.getElementById('another'))"></span>
-      <span class="dotyellow" style="position: absolute; top: 3px; left: 25px;" ></span>
-      <span class="dotgreen" style="position: absolute; top: 3px; left: 45px;" onclick="openWindow(document.getElementById('another'))"></span>
+      <div id='root'></div>
     </div>
 
-    <div style="position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; background-color: rgba(0, 0, 0, 0.25); color: #FFF; backdrop-filter: blur(10px); padding: 8px">
-    
-      <p style="margin-left: 16px; font-family: 'Bitcount Prop Single', monospace;">
-        SpaceOS
-      </p>
+    <!-- Calculator Window -->
+    <div id="calculator" class="calc"> 
+      <div id="calculatorheader" class="calchead">
+        Drag Here
+      </div>
+      <span class="dotred" style="position: absolute; top: 6px; left: 5px;" onclick="closeWindow(document.getElementById('calculator'))"></span>
+      <span class="dotyellow" style="position: absolute; top: 6px; left: 25px;"></span>
+      <span class="dotgreen" style="position: absolute; top: 6px; left: 45px;"></span>
 
-     <p style="margin-right: 16px; font-family: 'Bitcount Prop Single', monospace;" id="timeElement">
-        Time
-     </p>
-   </div>
+      <div style="top: -20px; position: absolute; width: 99%; height: 100px;">
 
+        <!-- Column 1 -->
+        <div class="calcbuttons" style="top: 180px; left: 30px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">9</p>
+        </div>
+        <div class="calcbuttons" style="top: 240px; left: 30px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">6</p>
+        </div>
+        <div class="calcbuttons" style="top: 300px; left: 30px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">3</p>
+        </div>
+        <div class="calcbuttons" style="top: 360px; left: 30px;" onclick="calculate()">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">=</p>
+        </div>
 
+        <!-- Column 2 -->
+        <div class="calcbuttons" style="top: 180px; left: 90px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">8</p>
+        </div>
+        <div class="calcbuttons" style="top: 240px; left: 90px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">5</p>
+        </div>
+        <div class="calcbuttons" style="top: 300px; left: 90px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">2</p>
+        </div>
+        <div class="calcbuttons" style="top: 360px; left: 90px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">0</p>
+        </div>
 
+        <!-- Column 3 -->
+        <div class="calcbuttons" style="top: 180px; left: 150px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">7</p>
+        </div>
+        <div class="calcbuttons" style="top: 240px; left: 150px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">4</p>
+        </div>
+        <div class="calcbuttons" style="top: 300px; left: 150px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">1</p>
+        </div>
+        <div class="calcbuttons" style="top: 360px; left: 150px;" onclick="delkey()">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 20px;">&lt;-</p>
+        </div>
 
+        <!-- Column 4 -->
+        <div class="calcbuttons" style="top: 180px; left: 210px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">+</p>
+        </div>
+        <div class="calcbuttons" style="top: 240px; left: 210px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">-</p>
+        </div>
+        <div class="calcbuttons" style="top: 300px; left: 210px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">*</p>
+        </div>
+        <div class="calcbuttons" style="top: 360px; left: 210px;" onclick="writeNumbers(this)">
+          <p style="text-align: center; color: white; font-family:'Bitcount Prop Single', monospace; font-size: 25px;">/</p>
+        </div>
+      </div>
 
+      <div class="calcscreen">
+        <input type="text" id="screen" style="text-align: center; cursor: pointer; border: 0; outline:0; user-select:none; border-color: #00b3ff00; font-size: 25px; background-color: rgba(208, 30, 30, 0); color: white;" size="10" readonly>
+      </div>
+    </div>
+  </div>
 
+  <div id="welcome" class="window"> 
+    <div id="welcomeheader" class="header">
+      Drag Here
+    </div>
+    <h1 style="text-align: center; font-size: 16px; margin: 0; font-family: 'Bitcount Prop Single', monospace; color:black">
+      This is a Box
+    </h1> 
+    <span class="dotred" style="position: absolute; top: 3px; left: 5px;" onclick="closeWindow(document.getElementById('welcome'))"></span>
+    <span class="dotyellow" style="position: absolute; top: 3px; left: 25px;" onclick="maximizeWindow(document.getElementById('welcome'))"></span>
+    <span class="dotgreen" style="position: absolute; top: 3px; left: 45px;" onclick="openWindow(document.getElementById('welcome'))"></span>
+  </div>
 
+  <div id="another" class="window">
+    <div id="anotherheader" class="header">
+      drag here
+    </div>
+    <span class="dotred" style="position: absolute; top: 3px; left: 5px;" onclick="closeWindow(document.getElementById('another'))"></span>
+    <span class="dotyellow" style="position: absolute; top: 3px; left: 25px;"></span>
+    <span class="dotgreen" style="position: absolute; top: 3px; left: 45px;" onclick="openWindow(document.getElementById('another'))"></span>
+  </div>
+
+  <div style="position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; background-color: rgba(0, 0, 0, 0.25); color: #FFF; backdrop-filter: blur(10px); padding: 8px">
+    <p style="margin-left: 16px; font-family: 'Bitcount Prop Single', monospace;">
+      SpaceOS
+    </p>
+    <p style="margin-right: 16px; font-family: 'Bitcount Prop Single', monospace;" id="timeElement">
+      Time
+    </p>
+  </div>
 
   <script>
-    // 1. Live Clock Logic
+    function delkey() {
+      var inputField = document.getElementById("screen");
+      inputField.value = inputField.value.slice(0, -1);
+    }
+
+    function writeNumbers(el) {
+      var txt = document.getElementById("screen");
+      var number = el.innerText.trim();
+      txt.value = txt.value + number;
+    }   
+
+    function calculate() {
+      var txt = document.getElementById("screen");
+      try {
+        if (txt.value.trim() !== "") {
+          txt.value = eval(txt.value);
+        }
+      } catch (e) {
+        txt.value = "Error";
+      }
+    }
+
+    function c() {
+      var txt = document.getElementById("screen");
+      txt.value = "";
+    }
+
+    // Live Clock Logic
     function updateTime() {
       var currentTime = new Date().toLocaleString();
       var timeText = document.querySelector("#timeElement");
@@ -271,81 +368,102 @@
       }
     }
     setInterval(updateTime, 1000);
-    updateTime(); // Run immediately
+    updateTime();
 
-    // 2. Window Open/Close Logic
+    // Window Open/Close Logic with Reset
     function closeWindow(element) {
-      if (element) {
-        element.style.display = "none";
+      if (!element) return;
+
+      // 1. Clear inputs inside this window
+      var inputs = element.querySelectorAll("input");
+      inputs.forEach(function(input) {
+        input.value = "";
+      });
+
+      // 2. Reset moved position, size, and maximized state
+      element.style.top = "";
+      element.style.left = "";
+      element.style.width = "";
+      element.style.height = "";
+      element.removeAttribute("data-maximized");
+
+      // Reset cursor on window header
+      var header = document.getElementById(element.id + "header");
+      if (header) {
+        header.style.cursor = "move";
       }
+
+      // 3. Hide with fade animation
+      element.style.opacity = "0";
+      setTimeout(function() {
+        element.style.display = "none";
+      }, 300);
     }
     
     function openWindow(element) {
-      if (element) {
-        element.style.display = "block";
-      }
+      if (!element) return;
+      element.style.display = "block";
+      setTimeout(function() {
+        element.style.opacity = "1";
+      }, 10);
     }
 
     function maximizeWindow(element) {
       if (!element) return;
 
-      // Check if the window is already maximized
       var isMaximized = element.getAttribute("data-maximized") === "true";
 
       if (isMaximized) {
-        // RESTORE to original size and position
         element.style.top = element.getAttribute("data-prev-top");
         element.style.left = element.getAttribute("data-prev-left");
         element.style.width = element.getAttribute("data-prev-width");
         element.style.height = element.getAttribute("data-prev-height");
-        document.getElementById(element.id + "header").style.cursor = "move";
         
-        // Update state
+        var header = document.getElementById(element.id + "header");
+        if (header) header.style.cursor = "move";
+        
         element.setAttribute("data-maximized", "false");
       } else {
-        // SAVE the current size and position before maximizing
         element.setAttribute("data-prev-top", element.style.top || "100px");
         element.setAttribute("data-prev-left", element.style.left || "100px");
         element.setAttribute("data-prev-width", element.style.width || "160px");
         element.setAttribute("data-prev-height", element.style.height || "90px");
 
-        // MAXIMIZE the window
         element.style.top = "0px";
         element.style.left = "0px";
         element.style.width = "100%";
-        document.getElementById(element.id + "header").style.cursor = "default";
         
-        // Use calc() to leave exactly enough room for your bottom taskbar (approx 36px)
+        var header = document.getElementById(element.id + "header");
+        if (header) header.style.cursor = "default";
+        
         element.style.height = "calc(100vh - 36px)"; 
-        
-        // Update state
         element.setAttribute("data-maximized", "true");
       }
     }
 
-    // 3. Dragging Logic
+    // Dragging Logic
     document.addEventListener("DOMContentLoaded", function() {
       dragElement(document.getElementById("welcome"));
       dragElement(document.getElementById("another"));
       dragElement(document.getElementById("calculator"));
+      dragElement(document.getElementById("calendar"));
     });
 
     function dragElement(element) {
       if (!element) return; 
       var initialX = 0, initialY = 0, currentX = 0, currentY = 0;
 
-      if (document.getElementById(element.id + "header")) {
-        document.getElementById(element.id + "header").onmousedown = startDragging;
+      var header = document.getElementById(element.id + "header");
+      if (header) {
+        header.onmousedown = startDragging;
       } else {
         element.onmousedown = startDragging;
       }
 
-       
       function startDragging(e) {
-       var isMaximized = element.getAttribute("data-maximized") === "true";
-        if (isMaximized) {
-          return; // Stop the function instantly if it is full screen
-        }
+        var isMaximized = element.getAttribute("data-maximized") === "true";
+        if (isMaximized) return;
+
         e = e || window.event;
         e.preventDefault();
         initialX = e.clientX;
@@ -372,6 +490,24 @@
         document.onmousemove = null;
       }
     }
+
+    function toggleCalculator() {
+      const calc = document.getElementById("calculator");
+      if (calc.style.display === "none" || getComputedStyle(calc).opacity === "0") {
+        openWindow(calc);
+      } else {
+        closeWindow(calc);
+      }
+    }
+
+
+    const { Calendar } = calendarjs;
+
+    Calendar(document.getElementById('root'), {
+    type: 'inline',
+    value: new Date()
+});
+  
   </script>
 
 </body>
